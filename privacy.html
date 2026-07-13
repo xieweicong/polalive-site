@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PolaLive · Privacy Policy 隐私政策</title>
+<style>
+  body { font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+         max-width: 720px; margin: 0 auto; padding: 32px 20px 80px;
+         background: #FAF5EC; color: #3D3229; line-height: 1.7; }
+  h1 { font-size: 1.6em; } h2 { font-size: 1.2em; margin-top: 2em; color: #C96F55; }
+  h3 { font-size: 1.05em; margin-top: 1.6em; }
+  hr { border: none; border-top: 1px dashed #D8C9B4; margin: 48px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.92em; }
+  td, th { border: 1px solid #D8C9B4; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #F2E8D8; }
+  .muted { color: #8A7A67; font-size: 0.9em; }
+  a { color: #C96F55; }
+</style>
+</head>
+<body>
+
+<h1>PolaLive — Privacy Policy</h1>
+<p class="muted">Effective date: July 13, 2026 · <a href="#zh">中文版见下方</a></p>
+
+<p>PolaLive ("the App", "we") turns your instant-camera prints into living photos. This policy explains what data the App handles and why. Short version: your photos are used only to create your videos, we don't sell data, and you can delete everything in-app.</p>
+
+<h2>1. Data we collect and why</h2>
+<table>
+<tr><th>Data</th><th>Purpose</th><th>Where it lives</th></tr>
+<tr><td>Account (anonymous ID; email if you choose Sign in with Apple)</td><td>Sync your collection across reinstalls; keep your credit balance</td><td>Supabase (managed Postgres &amp; storage, AWS ap-south-1)</td></tr>
+<tr><td>Photos you scan</td><td>Uploaded to generate the AI video (the first frame equals your photo). Stored privately per account</td><td>Supabase Storage; passed transiently to the AI video provider</td></tr>
+<tr><td>Generated videos &amp; generation settings</td><td>Playback in the App and in AR</td><td>Supabase Storage / your device</td></tr>
+<tr><td>Live Photos you pick (free channel)</td><td>Converted locally on your device; the video never leaves your phone (the still photo syncs like other cards)</td><td>Your device</td></tr>
+<tr><td>Purchase records (product ID, transaction ID)</td><td>Credit top-ups, fraud prevention, restore purchases</td><td>Apple / RevenueCat / Supabase</td></tr>
+<tr><td>Push token</td><td>Notify you when a video finishes generating</td><td>OneSignal</td></tr>
+<tr><td>Usage analytics (screen/feature events, no photo content)</td><td>Understand which features matter and fix funnels</td><td>OpenPanel</td></tr>
+<tr><td>Crash reports (device model, OS, stack traces)</td><td>Fix bugs</td><td>Sentry</td></tr>
+</table>
+
+<h2>2. AI processing of your photos</h2>
+<p>To animate a card, the photo you scanned is sent to a third-party video-generation model (currently ByteDance Seedance or Kuaishou Kling, routed via OpenRouter). The photo and resulting video are used solely to fulfil your generation request — we do not use your photos to train models, and we instruct providers via API settings not to retain inputs beyond processing. Faces detected in a photo only trigger higher output resolution and stricter "keep the face unchanged" constraints; no facial-recognition database is built and no biometric identification is performed.</p>
+
+<h2>3. What we don't do</h2>
+<ul>
+<li>No ads, no data selling, no cross-app tracking (we do not use the ATT framework because we don't track).</li>
+<li>No reading of your photo library beyond the pictures you explicitly pick.</li>
+<li>The camera is used only for scanning prints and AR playback; frames are processed on-device.</li>
+</ul>
+
+<h2>4. Sharing links</h2>
+<p>If you create a share link for a card, anyone with the link can download that card's photo and video until you revoke the link (Settings → the card's share sheet) or it reaches its claim limit. Only share what you're comfortable sharing.</p>
+
+<h2>5. Data retention &amp; deletion</h2>
+<ul>
+<li>Deleting a card deletes its cloud photo/video files and database row.</li>
+<li><strong>Settings → Delete Account</strong> permanently erases your account: all storage files, database rows, credits, and third-party identities (push, analytics) are removed. This is irreversible.</li>
+<li>Anonymous accounts that are upgraded via Sign in with Apple are migrated then deleted.</li>
+</ul>
+
+<h2>6. Your rights</h2>
+<p>Depending on your region (e.g. GDPR, CCPA), you may have rights to access, correct, export, or erase your data. The in-app deletion covers erasure; for anything else, email us and we'll respond within 30 days.</p>
+
+<h2>7. Children</h2>
+<p>The App is not directed at children under 13 (or the equivalent minimum age in your region), and we do not knowingly collect data from them.</p>
+
+<h2>8. Security</h2>
+<p>Data in transit is encrypted (TLS). Cloud data is isolated per account with row-level security. Purchases are verified server-side.</p>
+
+<h2>9. Changes &amp; contact</h2>
+<p>We'll update this page when the policy changes; material changes will be noted in-app. Questions or requests: <a href="mailto:xieweicong95@gmail.com">xieweicong95@gmail.com</a></p>
+
+<hr id="zh">
+
+<h1>PolaLive（拾光机）— 隐私政策</h1>
+<p class="muted">生效日期：2026 年 7 月 13 日</p>
+
+<p>PolaLive（"本应用"、"我们"）把你的拍立得照片变成"活照片"。本政策说明应用会处理哪些数据、为什么处理。简单说：你的照片只用于为你生成视频，我们不出售数据，且你可以在应用内一键删除全部数据。</p>
+
+<h2>1. 我们收集的数据及用途</h2>
+<table>
+<tr><th>数据</th><th>用途</th><th>存放位置</th></tr>
+<tr><td>账号（匿名 ID；若选择 Apple 登录则含邮箱）</td><td>跨设备/重装同步收藏，保存点数余额</td><td>Supabase（托管数据库与存储，AWS ap-south-1）</td></tr>
+<tr><td>你扫描的照片</td><td>上传后用于生成 AI 视频（视频首帧即照片），按账号私有存储</td><td>Supabase 存储；生成时临时传给 AI 视频服务商</td></tr>
+<tr><td>生成的视频及生成参数</td><td>应用内与 AR 播放</td><td>Supabase 存储 / 你的设备</td></tr>
+<tr><td>你选取的实况照片（免费通道）</td><td>在你的设备本地转换；视频不会离开手机（静态照片与其他卡片一样同步）</td><td>你的设备</td></tr>
+<tr><td>购买记录（商品 ID、交易 ID）</td><td>点数充值入账、防欺诈、恢复购买</td><td>Apple / RevenueCat / Supabase</td></tr>
+<tr><td>推送令牌</td><td>视频生成完成时通知你</td><td>OneSignal</td></tr>
+<tr><td>使用统计（页面/功能事件，不含照片内容）</td><td>了解功能使用情况、改进产品</td><td>OpenPanel</td></tr>
+<tr><td>崩溃日志（机型、系统版本、堆栈）</td><td>修复问题</td><td>Sentry</td></tr>
+</table>
+
+<h2>2. 照片的 AI 处理</h2>
+<p>为了让卡片"动起来"，你扫描的照片会发送给第三方视频生成模型（目前为字节跳动 Seedance 或快手可灵，经 OpenRouter 调用）。照片与生成的视频仅用于完成你的这次生成请求——我们不会用你的照片训练模型，并通过 API 设置要求服务商在处理完成后不留存输入。照片中检测到人脸只会触发更高输出分辨率和更严格的"保持面部不变"约束；不会建立任何人脸识别数据库，也不进行生物特征识别。</p>
+
+<h2>3. 我们不做的事</h2>
+<ul>
+<li>无广告、不出售数据、不做跨应用追踪（因此未使用 ATT 框架）。</li>
+<li>除你明确选取的照片外，不读取你的相册。</li>
+<li>相机仅用于翻拍扫描与 AR 播放，画面在设备本地处理。</li>
+</ul>
+
+<h2>4. 分享链接</h2>
+<p>为卡片创建分享链接后，任何拿到链接的人都可以下载该卡片的照片和视频，直到你撤销链接或达到领取上限。请只分享你愿意公开的内容。</p>
+
+<h2>5. 数据保留与删除</h2>
+<ul>
+<li>删除卡片会同时删除云端照片/视频文件与数据库记录。</li>
+<li><strong>设置 → 删除账号</strong>会永久抹除你的账号：全部存储文件、数据库记录、点数及第三方身份（推送、统计）一并删除，不可恢复。</li>
+<li>匿名账号通过 Apple 登录转正后，原匿名账号数据迁移完成即删除。</li>
+</ul>
+
+<h2>6. 你的权利</h2>
+<p>依据你所在地区法律（如 GDPR、CCPA、个人信息保护法），你可能享有访问、更正、导出、删除数据等权利。删除可直接在应用内完成；其他请求请邮件联系，我们将在 30 天内回复。</p>
+
+<h2>7. 未成年人</h2>
+<p>本应用不面向 13 周岁（或你所在地区规定的最低年龄）以下儿童，我们不会有意收集其数据。</p>
+
+<h2>8. 安全</h2>
+<p>传输全程加密（TLS）；云端数据按账号行级隔离；购买在服务端核验。</p>
+
+<h2>9. 变更与联系方式</h2>
+<p>政策更新会发布于本页，重大变更将在应用内提示。联系方式：<a href="mailto:xieweicong95@gmail.com">xieweicong95@gmail.com</a></p>
+
+</body>
+</html>
